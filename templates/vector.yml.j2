@@ -1,0 +1,25 @@
+# Vector configuration for ClickHouse
+# Managed by Ansible - {{ ansible_date_time.iso8601 }}
+
+api:
+  enabled: true
+  address: "127.0.0.1:8686"
+  playground: false
+
+sources:
+  system_logs:
+    type: "file"
+    include:
+      - "/var/log/messages"
+      - "/var/log/secure"
+    read_from: "beginning"
+
+sinks:
+  clickhouse_output:
+    type: "clickhouse"
+    inputs:
+      - "system_logs"
+    database: "logs"
+    table: "system_logs"
+    endpoint: "http://localhost:8123"
+    skip_unknown_fields: true
